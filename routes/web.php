@@ -1,7 +1,35 @@
 <?php
 
+use App\Http\Controllers\AboutController;
+use App\Http\Controllers\CaseStudyController;
+use App\Http\Controllers\ContactController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\LegalPageController;
+use App\Http\Controllers\PostController;
+use App\Http\Controllers\ServiceController;
+use App\Http\Controllers\SitemapController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', HomeController::class)->name('home');
+Route::get('/about', AboutController::class)->name('about');
+
+Route::get('/services', [ServiceController::class, 'index'])->name('services.index');
+Route::get('/services/category/{slug}', [ServiceController::class, 'category'])->name('services.category');
+Route::get('/services/{slug}', [ServiceController::class, 'show'])->name('services.show');
+
+Route::get('/case-studies', [CaseStudyController::class, 'index'])->name('case-studies.index');
+Route::get('/case-studies/{slug}', [CaseStudyController::class, 'show'])->name('case-studies.show');
+
+Route::get('/blog', [PostController::class, 'index'])->name('blog.index');
+Route::get('/blog/{slug}', [PostController::class, 'show'])->name('blog.show');
+
+Route::get('/contact', [ContactController::class, 'create'])->name('contact.create');
+Route::post('/contact', [ContactController::class, 'store'])
+    ->middleware(['throttle:contact', 'contact.spam'])
+    ->name('contact.store');
+
+Route::get('/privacy-policy', [LegalPageController::class, 'privacy'])->name('privacy');
+Route::get('/terms', [LegalPageController::class, 'terms'])->name('terms');
+Route::get('/disclaimer', [LegalPageController::class, 'disclaimer'])->name('disclaimer');
+
+Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');

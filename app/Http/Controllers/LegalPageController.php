@@ -1,0 +1,23 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\View\View;
+
+class LegalPageController extends Controller
+{
+    public function privacy(): View
+    {
+        return view('legal.privacy');
+    }
+
+    public function terms(): View
+    {
+        return view('legal.terms');
+    }
+
+    public function disclaimer(): View
+    {
+        return view('legal.disclaimer');
+    }
+}
