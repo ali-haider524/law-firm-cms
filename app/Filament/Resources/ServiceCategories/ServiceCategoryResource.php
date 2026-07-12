@@ -24,7 +24,14 @@ class ServiceCategoryResource extends Resource
 
     protected static ?string $modelLabel = 'Service Category';
 
+    protected static ?string $recordTitleAttribute = 'title';
+
     protected static ?string $pluralModelLabel = 'Service Categories';
+
+    public static function getGloballySearchableAttributes(): array
+    {
+        return ['name', 'slug', 'description'];
+    }
 
     public static function form(Schema $schema): Schema
     {

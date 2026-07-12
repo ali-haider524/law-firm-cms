@@ -24,7 +24,14 @@ class CaseStudyResource extends Resource
 
     protected static ?string $modelLabel = 'Case Study';
 
+    protected static ?string $recordTitleAttribute = 'title';
+
     protected static ?string $pluralModelLabel = 'Case Studies';
+
+    public static function getGloballySearchableAttributes(): array
+    {
+        return ['title', 'slug', 'summary', 'outcome', 'service.title'];
+    }
 
     public static function form(Schema $schema): Schema
     {

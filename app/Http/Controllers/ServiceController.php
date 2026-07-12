@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\CaseStudy;
 use App\Models\Service;
 use App\Models\ServiceCategory;
+use App\Models\SiteSetting;
 use Illuminate\View\View;
 
 class ServiceController extends Controller
@@ -12,6 +13,7 @@ class ServiceController extends Controller
     public function index(): View
     {
         return view('services.index', [
+            'settings' => SiteSetting::publicSettings(),
             'categories' => ServiceCategory::query()
                 ->active()
                 ->ordered()

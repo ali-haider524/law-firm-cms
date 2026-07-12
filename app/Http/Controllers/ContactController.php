@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreContactMessageRequest;
 use App\Models\ContactMessage;
 use App\Models\Service;
+use App\Models\SiteSetting;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
@@ -14,6 +15,7 @@ class ContactController extends Controller
     public function create(): View
     {
         return view('contact.create', [
+            'siteSettings' => SiteSetting::publicSettings(),
             'services' => Service::query()->published()->ordered()->get(['title']),
         ]);
     }

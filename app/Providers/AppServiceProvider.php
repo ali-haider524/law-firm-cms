@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Models\ServiceCategory;
 use App\Models\SiteSetting;
+use App\Support\SiteTheme;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
@@ -29,6 +30,13 @@ class AppServiceProvider extends ServiceProvider
             ];
         });
 
+        RateLimiter::for('search', function (Request $request) {
+            return [
+                Limit::perMinute(20)->by('search:'.$request->ip()),
+                Limit::perHour(200)->by('search-hour:'.$request->ip()),
+            ];
+        });
+
         View::composer('layouts.site', function ($view): void {
             $siteSettings = $this->siteSettings();
             $navCategories = $this->navCategories();
@@ -38,6 +46,15 @@ class AppServiceProvider extends ServiceProvider
             $email = SiteSetting::textValue($siteSettings, 'email', 'info@example.com');
             $whatsapp = SiteSetting::textValue($siteSettings, 'whatsapp', '923000000000');
             $address = SiteSetting::textValue($siteSettings, 'address', 'Lahore, Pakistan');
+
+            $themePreset = SiteSetting::textValue($siteSettings, 'theme_preset', 'royal_navy_gold');
+            $theme = SiteTheme::resolve($themePreset);
+
+            if ($themePreset === 'custom') {
+                $theme['primary'] = SiteSetting::hexColor($siteSettings['primary_color'] ?? null, $theme['primary']);
+                $theme['secondary'] = SiteSetting::hexColor($siteSettings['secondary_color'] ?? null, $theme['secondary']);
+                $theme['accent'] = SiteSetting::hexColor($siteSettings['accent_color'] ?? null, $theme['accent']);
+            }
 
             $view->with([
                 'navCategories' => $navCategories,
@@ -56,10 +73,22 @@ class AppServiceProvider extends ServiceProvider
                 'ctaTitle' => SiteSetting::textValue($siteSettings, 'cta_title', 'Need legal, tax, registration, or compliance support?'),
                 'ctaText' => SiteSetting::textValue($siteSettings, 'cta_text', 'Send a secure inquiry. Your lead is saved inside the private admin CMS and can be tracked by status and internal notes.'),
                 'ctaButtonLabel' => SiteSetting::textValue($siteSettings, 'cta_button_label', 'Request a Quote'),
-                'primaryColor' => SiteSetting::hexColor($siteSettings['primary_color'] ?? null, '#07182f'),
-                'secondaryColor' => SiteSetting::hexColor($siteSettings['secondary_color'] ?? null, '#0e2a52'),
-                'accentColor' => SiteSetting::hexColor($siteSettings['accent_color'] ?? null, '#b9852b'),
+                'themePreset' => $themePreset,
+                'themeName' => $theme['name'] ?? 'Royal Navy & Gold',
+                'primaryColor' => $theme['primary'],
+                'secondaryColor' => $theme['secondary'],
+                'accentColor' => $theme['accent'],
+                'accentColor2' => $theme['accent_2'] ?? '#e0b461',
+                'inkColor' => $theme['ink'] ?? '#172033',
+                'mutedColor' => $theme['muted'] ?? '#64748b',
+                'paperColor' => $theme['paper'] ?? '#f7f8fb',
+                'softColor' => $theme['soft'] ?? '#eef3f9',
+                'footerColor' => $theme['footer'] ?? '#050b17',
                 'siteFontStack' => SiteSetting::fontStack($siteSettings['font_family'] ?? null),
+                'searchPlaceholder' => SiteSetting::textValue($siteSettings, 'search_placeholder', 'Search services, tax, NTN, PSEB, IP...'),
+                'highlightBadge' => SiteSetting::textValue($siteSettings, 'highlight_badge', 'Priority Desk'),
+                'highlightTitle' => SiteSetting::textValue($siteSettings, 'highlight_title', 'Fast-track registrations, tax, and corporate compliance support'),
+                'highlightText' => SiteSetting::textValue($siteSettings, 'highlight_text', 'Prominent service guidance, private lead handling, and CMS-managed content for every practice area.'),
             ]);
         });
     }

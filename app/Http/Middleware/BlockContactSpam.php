@@ -16,8 +16,15 @@ class BlockContactSpam
 
         $startedAt = (int) $request->input('form_started_at', 0);
 
-        if ($startedAt > 0 && (time() - $startedAt) < 1) {
+        if ($startedAt > 0 && (time() - $startedAt) < 2) {
             abort(422, 'Invalid submission. Please refresh and try again.');
+        }
+
+        $text = strtolower((string) $request->input('message').' '.(string) $request->input('subject'));
+        $urlCount = preg_match_all('/https?:\/\/|www\./i', $text) ?: 0;
+
+        if ($urlCount > 2 || str_contains($text, '[url=')) {
+            abort(422, 'Invalid submission. Please remove promotional links and try again.');
         }
 
         return $next($request);

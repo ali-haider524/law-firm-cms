@@ -15,8 +15,18 @@
             <h1>{{ $settings['hero_title'] ?? 'Trusted Legal, Tax & Corporate Advisory for Modern Businesses' }}</h1>
             <p class="lead">{{ $settings['hero_subtitle'] ?? 'We help individuals, startups, and companies handle registrations, tax compliance, intellectual property protection, and corporate legal matters with clarity and confidence.' }}</p>
             <div class="actions">
-                <a class="btn btn-primary" href="{{ route('contact.create') }}">Request Consultation</a>
-                <a class="btn btn-secondary" href="{{ route('services.index') }}">Explore Services</a>
+                <a class="btn btn-primary" href="{{ route('contact.create') }}">{{ $settings['hero_primary_button'] ?? 'Request Consultation' }}</a>
+                <a class="btn btn-secondary" href="{{ route('services.index') }}">{{ $settings['hero_secondary_button'] ?? 'Explore Services' }}</a>
+            </div>
+            <form class="hero-search" method="GET" action="{{ route('search') }}" role="search">
+                <label class="sr-only" for="hero-search-input">Search services</label>
+                <input id="hero-search-input" name="q" maxlength="80" placeholder="{{ $settings['search_placeholder'] ?? 'Search NTN, tax, company registration, PSEB...' }}">
+                <button type="submit">Search</button>
+            </form>
+            <div class="vibrant-card">
+                <span>{{ $settings['highlight_badge'] ?? 'Priority Desk' }}</span>
+                <strong>{{ $settings['highlight_title'] ?? 'Fast-track registrations, tax, and corporate compliance support' }}</strong>
+                <p>{{ $settings['highlight_text'] ?? 'Prominent service guidance, private lead handling, and CMS-managed content for every practice area.' }}</p>
             </div>
         </div>
         <div class="hero-card">
@@ -70,9 +80,9 @@
 
 <section class="section light">
     <div class="container section-head">
-        <p class="eyebrow">Practice Areas</p>
-        <h2>Organized service categories for quick navigation</h2>
-        <p>Service categories automatically power the homepage, service index, dropdown menu and sitemap.</p>
+        <p class="eyebrow">{{ $settings['practice_eyebrow'] ?? 'Practice Areas' }}</p>
+        <h2>{{ $settings['practice_heading'] ?? 'Organized service categories for quick navigation' }}</h2>
+        <p>{{ $settings['practice_intro'] ?? 'Service categories automatically power the homepage, service index, dropdown menu and sitemap.' }}</p>
     </div>
     <div class="container category-grid">
         @forelse ($serviceCategories as $category)
@@ -89,14 +99,14 @@
 
 <section class="section process-section">
     <div class="container section-head">
-        <p class="eyebrow">How it works</p>
-        <h2>Simple client journey, controlled by admin content</h2>
+        <p class="eyebrow">{{ $settings['process_eyebrow'] ?? 'How it works' }}</p>
+        <h2>{{ $settings['process_heading'] ?? 'Simple client journey, controlled by admin content' }}</h2>
     </div>
     <div class="container process-grid">
-        <div class="process-card"><span>01</span><h3>Inquiry</h3><p>Client submits a validated consultation request through the secure contact form.</p></div>
-        <div class="process-card"><span>02</span><h3>Review</h3><p>Admin reviews the lead, status, service interest and internal notes privately.</p></div>
-        <div class="process-card"><span>03</span><h3>Guidance</h3><p>The team shares requirements, documents, process steps and timeline.</p></div>
-        <div class="process-card"><span>04</span><h3>Completion</h3><p>The matter is tracked as contacted or closed with confidential follow-up notes.</p></div>
+        <div class="process-card"><span>01</span><h3>{{ $settings['process_step_1_title'] ?? 'Inquiry' }}</h3><p>{{ $settings['process_step_1_text'] ?? 'Client submits a validated consultation request through the secure contact form.' }}</p></div>
+        <div class="process-card"><span>02</span><h3>{{ $settings['process_step_2_title'] ?? 'Review' }}</h3><p>{{ $settings['process_step_2_text'] ?? 'Admin reviews the lead, status, service interest and internal notes privately.' }}</p></div>
+        <div class="process-card"><span>03</span><h3>{{ $settings['process_step_3_title'] ?? 'Guidance' }}</h3><p>{{ $settings['process_step_3_text'] ?? 'The team shares requirements, documents, process steps and timeline.' }}</p></div>
+        <div class="process-card"><span>04</span><h3>{{ $settings['process_step_4_title'] ?? 'Completion' }}</h3><p>{{ $settings['process_step_4_text'] ?? 'The matter is tracked as contacted or closed with confidential follow-up notes.' }}</p></div>
     </div>
 </section>
 
@@ -105,7 +115,7 @@
     <div class="container section-head split-head">
         <div>
             <p class="eyebrow">Team</p>
-            <h2>People behind the advisory practice</h2>
+            <h2>{{ $settings['team_heading'] ?? 'People behind the advisory practice' }}</h2>
         </div>
         <a class="btn btn-secondary" href="{{ route('about') }}">About the Firm</a>
     </div>
@@ -131,7 +141,7 @@
     <div class="container section-head split-head">
         <div>
             <p class="eyebrow">Case Studies</p>
-            <h2>Confidential success highlights</h2>
+            <h2>{{ $settings['case_studies_heading'] ?? 'Confidential success highlights' }}</h2>
             <p>Case studies can be published as anonymized client matters to protect confidential information.</p>
         </div>
         <a class="btn btn-secondary" href="{{ route('case-studies.index') }}">View Case Studies</a>
@@ -152,7 +162,7 @@
 @if ($latestPosts->isNotEmpty())
 <section class="section light">
     <div class="container section-head split-head">
-        <div><p class="eyebrow">Insights</p><h2>Latest legal and compliance posts</h2></div>
+        <div><p class="eyebrow">Insights</p><h2>{{ $settings['insights_heading'] ?? 'Latest legal and compliance posts' }}</h2></div>
         <a class="btn btn-secondary" href="{{ route('blog.index') }}">View Insights</a>
     </div>
     <div class="container card-grid">
@@ -171,7 +181,7 @@
 <section class="section">
     <div class="container section-head">
         <p class="eyebrow">Trust</p>
-        <h2>Client feedback</h2>
+        <h2>{{ $settings['testimonials_heading'] ?? 'Client feedback' }}</h2>
     </div>
     <div class="container card-grid">
         @foreach ($testimonials as $testimonial)

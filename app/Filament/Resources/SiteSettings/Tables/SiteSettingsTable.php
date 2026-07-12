@@ -30,9 +30,10 @@ class SiteSettingsTable
                 SelectFilter::make('group')
                     ->options([
                         'general' => 'General / Brand',
-                        'appearance' => 'Appearance',
+                        'appearance' => 'Appearance / Theme',
                         'contact' => 'Contact',
                         'homepage' => 'Homepage',
+                        'services' => 'Services Page',
                         'cta' => 'Call to Action',
                         'footer' => 'Footer',
                         'seo' => 'SEO',
@@ -46,7 +47,8 @@ class SiteSettingsTable
                         'phone' => 'Phone',
                         'url' => 'URL',
                         'image' => 'Image Upload',
-                        'color' => 'Color / Hex',
+                        'theme' => 'Theme Preset',
+                        'color' => 'Advanced Color / Hex',
                         'font' => 'Font Choice',
                     ]),
             ])

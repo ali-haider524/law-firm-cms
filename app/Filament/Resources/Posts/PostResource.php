@@ -24,7 +24,14 @@ class PostResource extends Resource
 
     protected static ?string $modelLabel = 'Post';
 
+    protected static ?string $recordTitleAttribute = 'title';
+
     protected static ?string $pluralModelLabel = 'Posts';
+
+    public static function getGloballySearchableAttributes(): array
+    {
+        return ['title', 'slug', 'excerpt', 'category.name'];
+    }
 
     public static function form(Schema $schema): Schema
     {

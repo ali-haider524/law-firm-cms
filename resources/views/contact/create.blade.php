@@ -7,8 +7,8 @@
 <section class="page-hero">
     <div class="container">
         <p class="eyebrow">Consultation</p>
-        <h1>Request a Quote</h1>
-        <p>Your inquiry is validated, rate-limited, and saved inside the confidential Filament admin lead inbox.</p>
+        <h1>{{ $siteSettings['contact_page_title'] ?? 'Request a Quote' }}</h1>
+        <p>{{ $siteSettings['contact_page_intro'] ?? 'Your inquiry is validated, rate-limited, and saved inside the confidential Filament admin lead inbox.' }}</p>
     </div>
 </section>
 
@@ -69,8 +69,8 @@
         </form>
 
         <aside class="side-card sticky-card">
-            <h3>What happens next?</h3>
-            <p>The lead appears in the admin panel as a confidential message. The team can track it as new, contacted, or closed and keep private internal notes.</p>
+            <h3>{{ $siteSettings['contact_sidebar_title'] ?? 'What happens next?' }}</h3>
+            <p>{{ $siteSettings['contact_sidebar_text'] ?? 'The lead appears in the admin panel as a confidential message. The team can track it as new, contacted, or closed and keep private internal notes.' }}</p>
             <ul class="check-list">
                 <li>Document guidance</li>
                 <li>Estimated process timeline</li>

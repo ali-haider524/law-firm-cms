@@ -1,6 +1,6 @@
 # Law Firm CMS
 
-Production-oriented Laravel + Filament CMS for a law firm, tax consultancy, corporate registration, PSEB/IP services, blogs, team profile, testimonials, achievements and contact leads.
+Production-oriented Laravel + Filament CMS for a law firm, tax consultancy, corporate registration, PSEB/IP services, blogs, team profile, testimonials, achievements, public search, case studies and confidential contact leads.
 
 ## Local setup
 
@@ -28,29 +28,59 @@ After replacing files with this updated version, run:
 
 ```bash
 composer install
+php artisan optimize:clear
+php artisan cache:clear
 php artisan migrate
 php artisan db:seed
 php artisan storage:link
-php artisan optimize:clear
 ```
 
-Then refresh the admin panel.
+If `storage:link` already exists, ignore that message.
 
 ## Admin modules included
 
-- Site Settings
+- Site Settings: logo, favicon, firm name, theme preset, fonts, homepage copy, services page copy, legal page content and CTA/footer text
 - Service Categories
-- Services
+- Services with full detail pages, requirements, process/timeline, FAQs and SEO
 - Team Members
 - Achievements
 - Testimonials
-- Contact Messages
+- Contact Messages / Confidential Leads
 - Blog Categories
 - Blog Posts
+- Case Studies
 
-## Notes
+## Public routes
+
+```text
+/
+/about
+/services
+/services/category/{slug}
+/services/{slug}
+/search?q=tax
+/case-studies
+/blog
+/contact
+/privacy-policy
+/terms
+/disclaimer
+/sitemap.xml
+/admin
+```
+
+## Security notes
+
+- Filament admin requires login and user flags `is_admin=true` and `is_active=true`.
+- Unknown `/api/*` routes return JSON 404; no public admin API is exposed.
+- Contact form uses CSRF, rate limiting, honeypot, form timing, validation and input sanitization.
+- Search is rate limited and uses Eloquent query binding; no raw SQL search is used.
+- Security headers and public request hardening middleware are enabled.
+- Public rich text is sanitized using `App\Support\SafeHtml`.
+
+## Important
 
 - Do not commit `.env`.
-- Use `lawfirm_app` database user locally instead of MySQL `root`.
+- Use a restricted database user locally and in production instead of MySQL `root`.
 - Public service URLs use slugs, for example `/services/ntn-registration`.
 - Admin edit URLs use numeric record IDs for stability.

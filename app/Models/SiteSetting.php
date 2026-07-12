@@ -147,11 +147,20 @@ class SiteSetting extends Model
             'Inter' => 'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
             'System' => 'ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
             'Serif' => 'Georgia, "Times New Roman", serif',
+            'Professional Sans' => '"Aptos", "Segoe UI", Inter, ui-sans-serif, system-ui, sans-serif',
+            'Classic Legal' => 'Georgia, "Times New Roman", serif',
         ];
 
         $key = is_scalar($value) ? trim((string) $value) : 'Inter';
 
         return $allowed[$key] ?? $allowed['Inter'];
+    }
+
+
+    /** @return array<string, string> */
+    public static function themeOptions(): array
+    {
+        return \App\Support\SiteTheme::options();
     }
 
     public static function forgetCache(): void

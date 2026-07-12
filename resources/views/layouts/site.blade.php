@@ -7,6 +7,7 @@
 
     $pageTitle = $title ?? ($firmName ?? 'Law Firm CMS');
     $pageDescription = $metaDescription ?? ($settings['meta_description'] ?? 'Corporate legal, tax, registration, compliance, and advisory services.');
+    $metaRobots = $robots ?? (request()->routeIs('search') ? 'noindex,follow' : 'index,follow');
     $cleanWhatsapp = preg_replace('/\D+/', '', $whatsapp ?? '');
 @endphp
 <!doctype html>
@@ -16,7 +17,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $pageTitle }}</title>
     <meta name="description" content="{{ Str::limit(strip_tags($pageDescription), 160, '') }}">
-    <meta name="robots" content="index,follow">
+    <meta name="robots" content="{{ $metaRobots }}">
     <link rel="canonical" href="{{ url()->current() }}">
     @if (! empty($faviconUrl))
         <link rel="icon" href="{{ $faviconUrl }}">
@@ -30,12 +31,19 @@
             --navy: {{ $primaryColor ?? '#07182f' }};
             --navy-2: {{ $secondaryColor ?? '#0e2a52' }};
             --gold: {{ $accentColor ?? '#b9852b' }};
-            --site-font: {!! json_encode($siteFontStack ?? 'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif') !!};
+            --gold-2: {{ $accentColor2 ?? '#e0b461' }};
+            --ink: {{ $inkColor ?? '#172033' }};
+            --muted: {{ $mutedColor ?? '#64748b' }};
+            --paper: {{ $paperColor ?? '#f7f8fb' }};
+            --soft: {{ $softColor ?? '#eef3f9' }};
+            --footer: {{ $footerColor ?? '#050b17' }};
+            --site-font: {!! $siteFontStack ?? 'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif' !!};
+            --heading-font: var(--site-font);
         }
     </style>
     <script defer src="{{ asset('js/lawfirm.js') }}"></script>
 </head>
-<body>
+<body class="theme-{{ $themePreset ?? 'royal_navy_gold' }}">
     <a class="skip-link" href="#main-content">Skip to content</a>
 
     <div class="topbar">
@@ -85,6 +93,7 @@
                 <a @class(['active' => request()->routeIs('case-studies.*')]) href="{{ route('case-studies.index') }}">Case Studies</a>
                 <a @class(['active' => request()->routeIs('blog.*')]) href="{{ route('blog.index') }}">Insights</a>
                 <a @class(['active' => request()->routeIs('contact.*')]) href="{{ route('contact.create') }}">Contact</a>
+                <a class="mobile-nav-cta" href="{{ route('contact.create') }}">{{ $headerCtaLabel ?? 'Get Consultation' }}</a>
             </nav>
 
             <a class="btn btn-primary header-cta" href="{{ route('contact.create') }}">{{ $headerCtaLabel ?? 'Get Consultation' }}</a>
