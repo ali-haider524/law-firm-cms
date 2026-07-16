@@ -12,6 +12,7 @@ use App\Http\Controllers\PublicMediaController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\SitemapController;
+use App\Http\Controllers\WebsitePopupController;
 use Illuminate\Support\Facades\Route;
 
 Route::pattern('slug', '[a-z0-9-]+');
@@ -19,6 +20,11 @@ Route::pattern('slug', '[a-z0-9-]+');
 Route::get('/', HomeController::class)->name('home');
 Route::get('/about', AboutController::class)->name('about');
 Route::get('/search', SearchController::class)->middleware('throttle:search')->name('search');
+
+
+Route::get('/website-popup/current', WebsitePopupController::class)
+    ->middleware('throttle:60,1')
+    ->name('website-popup.current');
 
 Route::get('/media/{path}', PublicMediaController::class)
     ->where('path', '.*')

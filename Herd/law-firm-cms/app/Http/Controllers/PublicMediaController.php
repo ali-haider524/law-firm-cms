@@ -30,7 +30,7 @@ class PublicMediaController extends Controller
 
     private function isAllowedPath(string $path): bool
     {
-        $allowedDirectories = ['site/', 'team/', 'services/', 'posts/', 'case-studies/'];
+        $allowedDirectories = ['site/', 'team/', 'services/', 'posts/', 'case-studies/', 'popups/'];
         $allowedExtensions = ['jpg', 'jpeg', 'png', 'webp', 'gif', 'ico'];
 
         $startsInAllowedDirectory = collect($allowedDirectories)

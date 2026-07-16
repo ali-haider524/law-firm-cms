@@ -67,7 +67,7 @@
             --heading-font: {!! $headingFontStack ?? $siteFontStack ?? '"Segoe UI", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif' !!};
         }
     </style>
-    <script defer src="{{ asset('js/lawfirm.js') }}"></script>
+    <script defer src="{{ asset('js/lawfirm.js') }}?v={{ file_exists(public_path('js/lawfirm.js')) ? filemtime(public_path('js/lawfirm.js')) : '1' }}"></script>
     <script type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 </head>
 <body class="theme-{{ $themePreset ?? 'royal_navy_gold' }}">
@@ -182,65 +182,19 @@
         <a class="whatsapp" href="https://wa.me/{{ $cleanWhatsapp }}" target="_blank" rel="noopener">WhatsApp Consultation</a>
     @endif
 
-    @if (! empty($activePopup))
-        @php
-            $popupPrimaryUrl = $activePopup->resolvedCtaUrl();
-            $popupSecondaryUrl = $activePopup->resolvedSecondaryUrl();
-            $popupImageUrl = \App\Support\UploadedMedia::url($activePopup->image);
-        @endphp
-        <div
-            class="site-popup site-popup--{{ $activePopup->theme }}"
-            data-site-popup
-            data-popup-id="{{ $activePopup->id }}"
-            data-popup-frequency="{{ $activePopup->frequency }}"
-            data-popup-delay="{{ $activePopup->delay_seconds }}"
-            data-popup-dismissible="{{ $activePopup->is_dismissible ? '1' : '0' }}"
-            hidden
-        >
-            <div class="site-popup__backdrop" data-popup-dismiss></div>
-            <section
-                class="site-popup__dialog"
-                role="dialog"
-                aria-modal="true"
-                aria-labelledby="website-popup-title-{{ $activePopup->id }}"
-                aria-describedby="website-popup-message-{{ $activePopup->id }}"
-            >
-                @if ($activePopup->is_dismissible)
-                    <button class="site-popup__close" type="button" data-popup-dismiss aria-label="Close announcement">×</button>
-                @endif
+    <div
+        data-popup-mount
+        data-popup-endpoint="{{ route('website-popup.current') }}"
+        data-popup-home="{{ request()->routeIs('home') ? '1' : '0' }}"
+        data-popup-path="{{ request()->path() === '/' ? '/' : '/'.ltrim(request()->path(), '/') }}"
+        data-popup-preview="{{ request()->boolean('popup_preview') ? '1' : '0' }}"
+    >
+        @if (! empty($activePopup))
+            @include('partials.website-popup', ['activePopup' => $activePopup])
+        @endif
+    </div>
 
-                @if ($popupImageUrl)
-                    <div class="site-popup__media">
-                        <img src="{{ $popupImageUrl }}" alt="{{ $activePopup->title }}" loading="eager" decoding="async">
-                    </div>
-                @endif
-
-                <div class="site-popup__content">
-                    @if ($activePopup->badge_text)
-                        <span class="site-popup__badge">{{ $activePopup->badge_text }}</span>
-                    @endif
-                    <h2 id="website-popup-title-{{ $activePopup->id }}">{{ $activePopup->title }}</h2>
-                    <div id="website-popup-message-{{ $activePopup->id }}" class="site-popup__message">{!! nl2br(e($activePopup->message)) !!}</div>
-
-                    @if ($popupPrimaryUrl || $popupSecondaryUrl)
-                        <div class="site-popup__actions">
-                            @if ($popupPrimaryUrl)
-                                <a
-                                    class="site-popup__button site-popup__button--primary"
-                                    href="{{ $popupPrimaryUrl }}"
-                                    data-popup-action
-                                    @if ($activePopup->cta_new_tab) target="_blank" rel="noopener noreferrer" @endif
-                                >{{ $activePopup->cta_label ?: 'Learn More' }}</a>
-                            @endif
-                            @if ($popupSecondaryUrl)
-                                <a class="site-popup__button site-popup__button--secondary" href="{{ $popupSecondaryUrl }}" data-popup-action>{{ $activePopup->secondary_label ?: 'Contact Us' }}</a>
-                            @endif
-                        </div>
-                    @endif
-                </div>
-            </section>
-        </div>
-    @endif
-
+    {{-- Loaded after the popup mount so the controller always finds its DOM target. --}}
+    <script src="{{ asset('js/popup.js') }}?v=23-{{ file_exists(public_path('js/popup.js')) ? filemtime(public_path('js/popup.js')) : '1' }}"></script>
 </body>
 </html>

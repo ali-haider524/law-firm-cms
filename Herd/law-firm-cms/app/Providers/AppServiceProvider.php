@@ -117,9 +117,11 @@ class AppServiceProvider extends ServiceProvider
             }
 
             return WebsitePopup::query()
-                ->currentlyVisible(request()->routeIs('home'))
+                ->currentlyVisible(request()->routeIs('home') || request()->is('/'))
                 ->first();
-        } catch (Throwable) {
+        } catch (Throwable $exception) {
+            report($exception);
+
             return null;
         }
     }

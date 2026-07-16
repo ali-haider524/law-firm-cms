@@ -26,10 +26,27 @@ class WebsitePopupsTable
                     ->label('Public Heading')
                     ->searchable()
                     ->limit(45),
+                TextColumn::make('content_type')
+                    ->label('Content')
+                    ->badge()
+                    ->formatStateUsing(fn (?string $state): string => WebsitePopup::contentTypeOptions()[$state] ?? ucfirst(str_replace('_', ' ', (string) $state))),
+                TextColumn::make('popup_size')
+                    ->label('Size')
+                    ->formatStateUsing(fn (?string $state): string => WebsitePopup::sizeOptions()[$state] ?? ucfirst(str_replace('_', ' ', (string) $state)))
+                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('theme')
                     ->label('Style')
                     ->badge()
                     ->formatStateUsing(fn (?string $state): string => WebsitePopup::themeOptions()[$state] ?? ucfirst((string) $state)),
+                TextColumn::make('position')
+                    ->label('Position')
+                    ->badge()
+                    ->formatStateUsing(fn (?string $state): string => WebsitePopup::positionOptions()[$state] ?? ucfirst(str_replace('_', ' ', (string) $state)))
+                    ->toggleable(),
+                TextColumn::make('overlay_style')
+                    ->label('Overlay')
+                    ->formatStateUsing(fn (?string $state): string => WebsitePopup::overlayOptions()[$state] ?? ucfirst((string) $state))
+                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('display_scope')
                     ->label('Shows On')
                     ->badge()
