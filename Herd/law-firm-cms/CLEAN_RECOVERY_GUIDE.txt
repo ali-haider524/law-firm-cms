@@ -1,0 +1,34 @@
+QUICK LEGAL CORPORATION - CLEAN ADMIN RECOVERY
+
+Why the admin crashed:
+Old unrelated Filament resources such as Customers and Payment Methods remained in the project folder after files were copied over an existing installation. Filament automatically discovers every resource inside app/Filament/Resources.
+
+Safest recovery:
+1. Back up your current .env and storage/app/public folder.
+2. Rename your current project folder to law-firm-cms-backup.
+3. Extract this package as a new folder named law-firm-cms.
+4. Copy your old .env into the new project root.
+5. Copy your old storage/app/public contents into the new storage/app/public folder.
+6. Run: php artisan optimize:clear
+7. If the popup migration was not run previously, run: php artisan migrate
+
+Do not merge this package over a folder containing old Filament resources. Use a clean folder replacement.
+
+Expected Filament resources:
+Achievements
+CaseStudies
+ContactMessages
+PostCategories
+Posts
+ServiceCategories
+Services
+SiteSettings
+TeamMembers
+Testimonials
+WebsitePopups
+
+Expected Filament widgets:
+ContentReadiness.php
+DashboardQuickActions.php
+DashboardStats.php
+RecentLeads.php

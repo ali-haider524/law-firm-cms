@@ -1,0 +1,8 @@
+User-agent: *
+Disallow: /admin
+Disallow: /livewire
+Disallow: /api
+Disallow: /search
+Allow: /
+
+Sitemap: /sitemap.xml
